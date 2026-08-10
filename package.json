@@ -1,0 +1,15 @@
+﻿{
+  "name": "ai-video-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI 视频生成 Agent (二创工) 项目 — workspace 由 Codex 维护",
+  "dependencies": {
+    "remotion": "^4.0.0",
+    "@remotion/renderer": "*",
+    "@remotion/bundler": "*",
+    "@remotion/cli": "*",
+    "hyperframes": "*",
+    "@hyperframes/player": "*",
+    "@hyperframes/core": "*"
+  }
+}

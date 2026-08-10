@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "skills": {
+    "AI剪口播": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "48addcce4289cf65b6243e217cb6299c25af8a1ca7b1c3705fdd0144d150fc8f"
+    },
+    "chengfeng-videocut-skills:剪口播": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "9199bb91ad0694e7230547767f68be3b9360c38be9b722ddecbb9d9c6a01e255"
+    },
+    "chengfeng-videocut-skills:口播成片": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "a0761fb3a83106f687691479d1f657e96ab55b82fab67396724e22bdcb34c96c"
+    },
+    "chengfeng-videocut-skills:自进化": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "b82e258ae13d377edb632dc21fce4c9f854fd23bc5cdeecce404c2bfaf95bba3"
+    },
+    "dbs": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "75f7922b24761eb0e2c07af655ee7c2d65bd23309c6ee73dcdfc7c7851b0580e"
+    },
+    "dbs-action": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "744e238acc3a3f11c70d54bd9a63091b94085e9ec70a17cead2ee77029e45f12"
+    },
+    "dbs-agent-migration": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "360830627542c9ccc60d20f882ba0c490b2aa0fca83f3823aaa09f957b0e0312"
+    },
+    "dbs-ai-check": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "011645933d810261303bc64f2c10a5e6de745106ca3817421f8e4c2664a11d2a"
+    },
+    "dbs-benchmark": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "f5a9f1f78d6752bde30d7fdacf6764b9cc5b8bedfb83ed67fc963415a22ac9fa"
+    },
+    "dbs-chatroom": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "8ccd47f468f53b16a19c9e4990cc4a85d80a08b358b17798f9e7d5e9400090a4"
+    },
+    "dbs-chatroom-austrian": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "88f79b2d05b7aeb056d84834b3a082be9e87fe320374044dc824cc1ba111a3bc"
+    },
+    "dbs-content": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "e26487a97001af60e5f08727b248118cac99e93a351d6c4ebe6a76e6ef3af970"
+    },
+    "dbs-content-system": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "4378b17fade8d7bd1f339cc4f02776d048cbb978b9ea7d38cb0fc3fa514af962"
+    },
+    "dbs-decision": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "bddf56996ad6a923f6c9b74d9eb6b71466dc28cb325be79944d61eaf927723f1"
+    },
+    "dbs-deconstruct": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "d6d0362feffb22fbe3eba51e6d74d294fb139042217bf0fab6e7b5b35764c1f0"
+    },
+    "dbs-diagnosis": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "6f3793c872fd7f180252e9b234a09c964469e55222ce0af7dadfe57ebcc9d66f"
+    },
+    "dbs-goal": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "39f3d0ae90f79a18398d47c844a83d97b413d18a9dd383ccf8cfe06725b8f68f"
+    },
+    "dbs-good-question": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "3119b16de7911bae396e0849edf74333e1f3201de9b8935228337d1180246fad"
+    },
+    "dbs-hook": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "aceb8f865145320f0a156dd5ea9d5a4492a1237c7c423066e70f855bd1e380fc"
+    },
+    "dbs-learning": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "7ea5cbdefa6a618564dbd90259823d252dab1deb474d486a8c651fa8a4ce45b0"
+    },
+    "dbs-report": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "91b8c0aec597c675e780e47aefffd52780d7b22e6342bb6215972da2b998884e"
+    },
+    "dbs-resonate": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "918f3058ddf30509893dd2b94a308979d1d1eb243fa2a1e17a129c0b0aececc6"
+    },
+    "dbs-restore": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "da2606a73fe5f4578b3194681832970b8b051d37fcaa70e9e1d6d8c833d6dc23"
+    },
+    "dbs-save": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "5cc14fe30e9be4d606830a3f587c56b000e6ae1009a75515f271fc5b27a70ca5"
+    },
+    "dbs-slowisfast": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "3886142b9a1e69b1fff1a246aff7ad96e98fba46ded1b764f93fe19398f44730"
+    },
+    "dbs-spread": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "3974008cab235b2fe5d65f71f6eed7049e4a69b5b7f2304afab830b13c02a8d7"
+    },
+    "dbs-xhs-title": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "2e6dcafb44d4ebfec1b5bc45601d54bce6be1a8efb44a1da4d1530b027b0bba8"
+    },
+    "editorial-collage-motion": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "a511d1355beaab4b9cd1f4c0e4bf863871d48a3486609dcf0dc8718f420dca1b"
+    },
+    "editorial-dot-cover": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "adbe71fccc58e377510a2f9856e0ba4f92edfa66a46e29ef9f190856109cefe9"
+    },
+    "heygen-digital-avatar": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "1c41f42b6a61127fcb62b1efe9e85edddc9d7bcead8c1e12d3a4ecdbcb7d7924"
+    },
+    "ian-xiaohei-illustrations": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "db90e8707135fe2ea3acf0fe8c4710c51c63baf1f39c54d0c485740c5987da39"
+    },
+    "ra-audio-to-subtitles": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "75f9f55ead7c84ae852807bdf87de9affc919b4c560bb092a031229dcb6533ec"
+    },
+    "ra-hook": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "bfac899c5074f6281496ca397634fbb20c54cc93472d8336b4c19a12353eec49"
+    },
+    "ra-local-talking-head-cut": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "aa97e1d3c5ecb9d8af7faa6419fb8b5185362fdef330df0f6ee64358a9fb8834"
+    },
+    "ra-video-download": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "69e1b747f616c61bfa82e0500ef70711c51bb02d4bed93b817b319d7258da2b3"
+    },
+    "ra-video-production-director": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "afb7a9eaf7539e25de512eb423fe9b3c0f13c676853cc2a678d8e82431b44904"
+    },
+    "ra-video-title": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "62e2feebb4611d4d2ca8d53e0a00d83de7adce44b8b99c8018056f3569bb88ba"
+    },
+    "ra-video-wash-pipeline": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "0c91bb80c53d813067a234d8bfe654943ed4691c670a116af7400e6aacd322d4"
+    },
+    "ra-人话": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "1cd1e635b33ea1a88abb31ff1eba5b10656461e3621b43c92d2c05641dedb8ec"
+    },
+    "ra-公众号提取": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "458351c21dff37841d0a54340c770dcef4a2de88b09c879fb372770385a7b298"
+    },
+    "ra-复盘": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "3a199902fff03740e6edc20c356c0a5406e40de1ad00954077c6af7489cdf3aa"
+    },
+    "ra-实操策划": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "ce24c6b03e42bd9d612ba1ae464bfb39a19fda7b2c813e3dd76b8a0ddec43949"
+    },
+    "ra-洗稿": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "028186538755e367adc6b8c8c7f2ffed186a8386bb5ebbdc6bf6bed3737e8ead"
+    },
+    "ra-选题": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "5d9981439854b74b48c16b7787cfeee00e77f20659a1a96c21ee1a4b70402d68"
+    },
+    "ra-逐字稿提取skill": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "79ea19b35277ecc73189e3871f5b07521c4330c6faeaee04efa5e990d67bdffe"
+    },
+    "rn-bw-text-opener": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "4fff78ea90c89633be55360b67c7ecc7243d16ac3fee0a29dc033470b0be3e9a"
+    },
+    "rn-cover-skill": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "71323e56c975cb69bba8daa726281cba6189f98b3ffe327c200ab151fc7a3603"
+    },
+    "rn-dark-saas-video": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "52bb2b29df896cfcdea6b53d520cb36724f82ddcc6c3b0652d747f1e84d07681"
+    },
+    "rn-motion-director": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "6c91233c178211df9e01792e3b6395181afd4398ba3cb88f34e93f676b83a87a"
+    },
+    "rn-motion-replica": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "3cb306ae690bacb58fba115c64e8132648dc846404c74934580b3c613dbc9839"
+    },
+    "rn-replica-qc": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "7c051308bd376b19efafc986949c4189c0a4aef7901b69ce42037517b27cabeb"
+    },
+    "skill-captions": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "5f807a91465df6190f237df2e29e1607cf40ebaacbad0e141eae4524fb0b1922"
+    },
+    "skill-cover": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "4d3cdc54ebe9b28216634686547cb93f9c8f71c2981c572dcbc9f88da18c8158"
+    },
+    "tts-skill": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "cc47e388d033c0c2e10e678d292487df94432e13ba788cf6bafac63201cf074f"
+    },
+    "video-use": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "74533bc06e87add954e7e9b41dd9356561fc7b952126f1e62a0831998ace89dc"
+    },
+    "xhs-article-to-images": {
+      "source": "./.agents/skills/rnskill",
+      "sourceType": "local",
+      "computedHash": "ad5743c9f4795bb12481409fe22fbe42e42b5902042dfec085deb126285a0a84"
+    }
+  }
+}

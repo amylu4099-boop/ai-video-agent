@@ -1,0 +1,36 @@
+﻿# 依赖
+node_modules/
+IndexTTS2/
+.agents/skills/*/node_modules/
+.agents/skills/*/__pycache__/
+
+# 临时/工作目录
+tmp/
+*.bak_*
+*.damaged.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.env.local
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+*.log
+*.err
+*.swp
+*.swo
+
+# Profile 历史/弃用 (保留 04-Profile.md)
+profile_active.md
+profile_quickcard.md
+03-Profile.md
