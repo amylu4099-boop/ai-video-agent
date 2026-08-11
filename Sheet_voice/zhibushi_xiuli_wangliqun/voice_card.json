@@ -1,0 +1,53 @@
+﻿{
+  "voice_id": "zhibushi_xiuli_wangliqun",
+  "name_zh": "闭嘴是修行-王立群",
+  "name_en": "ZhibushiXiuli-WangLiqun",
+  "source": {
+    "platform": "视频号",
+    "title": "说话是本能，闭嘴是修养。这六句话越早听懂，越少得罪人",
+    "topic": "人生感悟",
+    "speaker": "王立群风格",
+    "url": "C:\\Users\\Michael\\Downloads\\视频号图书带货\\对标\\闭嘴是修行\\说话是本能，闭嘴是修养。这六句话越早听懂，越少得罪人#看破不说破#管住嘴的智慧#人生感悟#好好说话#中老年智慧#处世智慧_(1).mp4",
+    "source_offset_sec": 30,
+    "source_duration_sec": 15
+  },
+  "prompt": {
+    "audio_file": "prompt.wav",
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "duration_sec": 14.999958,
+    "sha256": "' + $hash + '"
+  },
+  "tts_engine": {
+    "name": "IndexTTS-1.5",
+    "version": "indextts 0.1.1",
+    "model_dir": "C:\\indextts_models",
+    "model_files": ["config.yaml", "bpe.model", "bigvgan_discriminator.pth", "bigvgan_generator.pth", "dvae.pth", "gpt.pth", "unigram_12000.vocab"],
+    "device": "cpu",
+    "is_fp16": false,
+    "use_cuda_kernel": false,
+    "max_text_tokens_per_sentence": 120,
+    "inflexible_patches_required": [
+      "monkey-patch tn normalizer (pynini unavailable on Python 3.12)",
+      "monkey-patch torchaudio.load/save (use soundfile)",
+      "monkey-patch GPT2InferenceModel to inherit GenerationMixin (transformers 4.36 -> 4.53)",
+      "junction C:\\indextts_models -> C:\\Users\\Michael\\Desktop\\AI视频生成agent\\AI视频生成Agent\\IndexTTS2\\checkpoints (sentencepiece rejects Chinese paths)"
+    ],
+    "patches_file": "voice_lock.py"
+  },
+  "performance": {
+    "cpu_init_time_sec": 14,
+    "cpu_infer_speed_x_realtime": "0.05x (15s audio costs 250s)",
+    "memory_peak_gb": 3.5,
+    "single_sub_segment_recommend_max_chars": 50
+  },
+  "usage": {
+    "command": "python scripts/infer_with_voice.py --voice=zhibushi_xiuli_wangliqun --text='你的新文案' --output=output.wav"
+  },
+  "history": {
+    "first_used": "2026-08-10",
+    "v6_demo": "zuibishixiuli_v6_2026-08-10_01.mp4 (云扬对比)",
+    "v7_demo": "zuibishixiuli_v7_2026-08-11_01.mp4 (混合)",
+    "v8_demo": "zuibishixiuli_v8_2026-08-11_01.mp4 (全文克隆, 9.13 min)"
+  }
+}
