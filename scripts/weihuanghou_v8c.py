@@ -51,11 +51,11 @@ srt_esc = srt.replace(chr(92), chr(47)).replace(':', '\\:')
 sub_filter = (
     f"subtitles='{srt_esc}':"
     'force_style='
-    "'FontName=Microsoft YaHei,FontSize=60,"
+    "'FontName=Microsoft YaHei,FontSize=28,"
     "PrimaryColour=&H00FFFFFF&,"
     "Outline=3,OutlineColour=&H000000&,"
     "BorderStyle=1,"
-    "MarginV=240,Alignment=2'"
+    "MarginV=80,Alignment=2'"
 )
 subprocess.run(['ffmpeg', '-y', '-i', no_zoom, '-vf', sub_filter, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'fast', no_sub], capture_output=True)
 print(f'v8 sub mp4: {os.path.getsize(no_sub) // 1024 // 1024 if os.path.exists(no_sub) else "FAIL"} MB')
