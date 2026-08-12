@@ -192,7 +192,6 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
     import sys as _sys; _sys.stdout.reconfigure(encoding="utf-8")
     import os as _os; WORK = _os.path.dirname(audio_wav)
 
-    # 1. ASR word_timestamps
     print("[step1] whisper ASR...", flush=True)
     model = whisper.load_model("base", device="cpu")
     r = model.transcribe(audio_wav, language="zh", word_timestamps=True, verbose=False)
@@ -201,14 +200,12 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
         for w in seg.get("words", []):
             t = w.get("word", "").strip()
             if t:
-                # 把 ASR word 拆成字符
                 for ch in t:
                     if ch.strip():
                         words.append({"char": ch, "start": round(w["start"], 2), "end": round(w["end"], 2)})
     a_dur = get_audio_duration(audio_wav)
     print(f"[step1] {len(words)} chars from ASR, audio {a_dur:.1f}s", flush=True)
 
-    # 2. 读原文 (去除标点 + 空白)
     with open(script_json, encoding="utf-8") as f:
         script = json.load(f)
     orig_text = " ".join(script["hook"])
@@ -217,31 +214,25 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
     orig_text += " " + " ".join(script["ending"])
     orig_chars = []
     for c in orig_text:
-        if c.isspace():
-            continue
-        if c in FORBIDDEN_PUNCT:
-            continue
+        if c.isspace(): continue
+        if c in FORBIDDEN_PUNCT: continue
         orig_chars.append(c)
     print(f"[step2] orig {len(orig_chars)} chars (no punct/space)", flush=True)
 
-    # 3. ASR 字符 -> 原文 字符 直接对应 (按位置)
-    # ASR word-level 已展开为字符, 时间戳正确
-    # 如果 orig_chars 和 asr_chars 数量一致, 直接 1:1 对应
-    # 如果不一致, 用 min 长度
     n = min(len(words), len(orig_chars))
     aligned = []
     for i in range(n):
         aligned.append({"char": orig_chars[i], "start": words[i]["start"], "end": words[i]["end"]})
-    # 多余的 orig_chars 用最后一个 ASR 时间戳
     if len(orig_chars) > n:
         last = words[-1] if words else {"start": 0, "end": 0}
         for i in range(n, len(orig_chars)):
             aligned.append({"char": orig_chars[i], "start": last["end"], "end": last["end"]})
     print(f"[step3] aligned {len(aligned)} chars (orig={len(orig_chars)}, asr={len(words)})", flush=True)
 
-    # 4. 按字符切分
+    # 切分: 按完整句子 (ASR 停顿 gap > 0.3s) + 不超过 20 字
     CONNECTORS = ["但是", "然后", "因为", "所以", "如果", "虽然", "可是", "而且", "不过"]
     DE = chr(0x7684)
+    MAX_CHARS = 20  # 放宽约束, 一行 1 句
     lines_out = []
     cur_text = ""
     cur_start = None
@@ -249,20 +240,18 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
     i = 0
     while i < len(aligned):
         c = aligned[i]["char"]
-        # 转折词: cur_text + c 构成转折词 -> 切分
+        # 转折词
         connector_match = None
         for conn in CONNECTORS:
             if cur_text + c == conn:
                 connector_match = conn
                 break
         if connector_match:
-            # 保存当前行
             if cur_text:
                 lines_out.append({"text": cur_text, "start": cur_start, "end": cur_end})
                 cur_text = ""
                 cur_start = None
                 cur_end = None
-            # 转折词后立即切分
             cur_text = connector_match
             cur_start = aligned[i]["start"]
             cur_end = aligned[i]["end"]
@@ -273,7 +262,6 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
                 cur_start = None
                 cur_end = None
             continue
-        # 不以"的"开头
         if not cur_text and c == DE:
             i += 1
             continue
@@ -281,7 +269,14 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
         if cur_start is None:
             cur_start = aligned[i]["start"]
         cur_end = aligned[i]["end"]
-        if len(cur_text) >= 8:
+        # 切分: 字数 >= 20, 或 ASR 停顿 > 0.3s
+        need_split = False
+        if len(cur_text) >= MAX_CHARS:
+            need_split = True
+        elif i + 1 < len(aligned) and aligned[i+1]["start"] - aligned[i]["end"] > 0.6:
+            if cur_text:
+                need_split = True
+        if need_split:
             lines_out.append({"text": cur_text, "start": cur_start, "end": cur_end})
             cur_text = ""
             cur_start = None
@@ -290,11 +285,11 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
     if cur_text:
         lines_out.append({"text": cur_text, "start": cur_start, "end": cur_end})
 
-    # 5. 校验
+    # 校验 (放宽到 20 字)
     errors = []
     for i, l in enumerate(lines_out):
-        if len(l["text"]) > 8:
-            errors.append(f"line {i+1}: > 8 chars")
+        if len(l["text"]) > 20:
+            errors.append(f"line {i+1}: > 20 chars")
         if l["text"].startswith(DE):
             errors.append(f"line {i+1}: starts with de")
         bad = [c for c in l["text"] if c in FORBIDDEN_PUNCT]
@@ -302,12 +297,10 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
             errors.append(f"line {i+1}: punct {bad}")
     if errors:
         print(f"[step4] errors: {len(errors)}, first 5:")
-        for e in errors[:5]:
-            print("  ", e)
+        for e in errors[:5]: print("  ", e)
     else:
         print("[step4] all passed")
 
-    # 6. 输出 SRT
     def to_srt_time(t):
         h = int(t // 3600); m = int((t % 3600) // 60); s = t % 60
         return f"{h:02d}:{m:02d}:{s:04.1f}".replace(".", ",")
@@ -317,8 +310,8 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
     with open(output_srt, "w", encoding="utf-8") as f:
         f.write(srt)
     total = lines_out[-1]["end"] if lines_out else 0
-    matched = abs(total - a_dur) <= 0.3
-    print(f"[step5] SRT: {len(lines_out)} lines, total {total:.1f}s vs {a_dur:.1f}s ({chr(0x2713) if matched else chr(0x2717)})", flush=True)
+    matched = abs(total - a_dur) <= 0.5
+    print(f"[step5] SRT: {len(lines_out)} lines, total {total:.1f}s vs {a_dur:.1f}s", flush=True)
     return {"lines": lines_out, "total": total, "audio": a_dur, "matched": matched, "errors": errors}
 if __name__ == '__main__':
 

@@ -51,7 +51,7 @@ srt_esc = srt.replace(chr(92), chr(47)).replace(':', '\\:')
 sub_filter = (
     f"subtitles='{srt_esc}':"
     'force_style='
-    "'FontName=Microsoft YaHei,FontSize=28,"
+    "'FontName=Microsoft YaHei,FontSize=18,"
     "PrimaryColour=&H00FFFFFF&,"
     "Outline=3,OutlineColour=&H000000&,"
     "BorderStyle=1,"
