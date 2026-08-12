@@ -20,7 +20,7 @@ for p in PHRASES:
 
 # 禁用标点
 FORBIDDEN_PUNCT = set([
-    chr(0xff0c),chr(0x3002),chr(0xff1f),chr(0xff01),chr(0x3001),chr(0x3003),
+    chr(0xff0c),chr(0x3002),chr(0xff1a),chr(0xff0e),chr(0xff1f),chr(0xff01),chr(0x3001),chr(0x3003),
     chr(0x201c),chr(0x201d),chr(0x2018),chr(0x2019),chr(0x2026),chr(0x2014),
     chr(0xff08),chr(0xff09),chr(0x300a),chr(0x300b),chr(0x3010),chr(0x3011),
     chr(0x300e),chr(0x300f),chr(0xff5e),chr(0xb7),
@@ -139,7 +139,7 @@ def normalize(audio_wav, script_json, output_srt):
         h = int(t // 3600)
         m = int((t % 3600) // 60)
         s = t % 60
-        return ('0' + str(h))[-2:] + ':' + ('0' + str(m))[-2:] + ':' + ('0' + str(s))[-2:].split('.')[0] + ',' + ('0' + str(int((s % 1) * 10)))[-1:]
+        return ('0' + str(h))[-2:] + ':' + ('0' + str(m))[-2:] + ':' + ('0' + str(int(s)))[-2:] + ',' + ('0' + str(int((s - int(s)) * 10)))[-1:]
     srt = ''
     for i, l in enumerate(lines_out, 1):
         srt += str(i) + chr(10) + to_srt(l[1]) + ' --> ' + to_srt(l[2]) + chr(10) + l[0] + chr(10) + chr(10)
