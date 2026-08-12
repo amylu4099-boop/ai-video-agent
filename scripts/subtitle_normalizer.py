@@ -232,7 +232,7 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
     # 切分: 按完整句子 (ASR 停顿 gap > 0.3s) + 不超过 20 字
     CONNECTORS = ["但是", "然后", "因为", "所以", "如果", "虽然", "可是", "而且", "不过"]
     DE = chr(0x7684)
-    MAX_CHARS = 20  # 放宽约束, 一行 1 句
+    MAX_CHARS = 10  # 放宽约束, 一行 1 句
     lines_out = []
     cur_text = ""
     cur_start = None
@@ -273,7 +273,7 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
         need_split = False
         if len(cur_text) >= MAX_CHARS:
             need_split = True
-        elif i + 1 < len(aligned) and aligned[i+1]["start"] - aligned[i]["end"] > 0.6:
+        elif i + 1 < len(aligned) and aligned[i+1]["start"] - aligned[i]["end"] > 0.4:
             if cur_text:
                 need_split = True
         if need_split:
@@ -304,6 +304,12 @@ def normalize_subtitles(audio_wav: str, script_json: str, output_srt: str) -> di
     def to_srt_time(t):
         h = int(t // 3600); m = int((t % 3600) // 60); s = t % 60
         return f"{h:02d}:{m:02d}:{s:04.1f}".replace(".", ",")
+    # 强制 entry 时间不重叠 (避免 2 行同时显示)
+    for i in range(1, len(lines_out)):
+        if lines_out[i]["start"] < lines_out[i-1]["end"]:
+            lines_out[i]["start"] = lines_out[i-1]["end"] + 0.01
+        if lines_out[i]["end"] <= lines_out[i]["start"]:
+            lines_out[i]["end"] = lines_out[i]["start"] + 0.5
     srt = ""
     for i, l in enumerate(lines_out, 1):
         srt += f"{i}" + chr(10) + to_srt_time(l["start"]) + " --> " + to_srt_time(l["end"]) + chr(10) + l["text"] + chr(10) + chr(10)
