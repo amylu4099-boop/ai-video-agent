@@ -64,7 +64,7 @@ def synthesize(text, output_path, ckpt=None, prompt_wav=None):
         _voice_lock_instance = IndexTTS(cfg_path=ckpt+r"\\config.yaml", model_dir=ckpt, is_fp16=False, device="cpu", use_cuda_kernel=False)
         print(f"[voice_lock] init OK in {time.time()-t0:.1f}s", flush=True)
     print(f"[voice_lock] synthesize {len(text)} chars -> {output_path}", flush=True)
-    _voice_lock_instance.infer(audio_prompt=prompt_wav, text=text, output_path=output_path, verbose=False)
+    _voice_lock_instance.infer(audio_prompt=prompt_wav, text=text, output_path=output_path, verbose=False, temperature=0.8, top_p=0.9, top_k=30, repetition_penalty=1.15, num_beams=3, length_penalty=1.0)
     sz = os.path.getsize(output_path) // 1024 if os.path.exists(output_path) else 0
     print(f"[voice_lock] OK {sz}KB", flush=True)
     return output_path
@@ -75,3 +75,5 @@ if __name__ == "__main__":
         print("Usage: python voice_lock.py <id_str> <text> <output_path>", flush=True)
         sys.exit(1)
     synthesize(text=sys.argv[2], output_path=sys.argv[3])
+
+
